@@ -1,0 +1,5 @@
+v5 issues
+- about 0.8-0.9 mm too large (clearance was +0.1mm, diameter 7.5 and hole_comp was 0.15mm)
+
+v6 changes
+- 
