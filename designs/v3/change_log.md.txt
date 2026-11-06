@@ -1,0 +1,9 @@
+v2 issues
+- lots stringing
+- still too long (1 hr 10) 
+- remeasured pencil diameter - 7.5mm ->7.52mm 7.54mm, 7.46mm
+
+
+- change
+thin the walls
+
