@@ -13,9 +13,27 @@ Fix the test_v01 problems (too tight, too short).
 - clearance: not recorded (the test_v03 notes say "convert fit to a tolerance (-0.05 -> +0.1)")
 - hole_comp: not recorded
 - walls: not recorded
-- height: 30 layers
+- height: 30 layers intended (notes), but the saved part and exported mesh have 20 layers (3.2 mm): see below
 - print time: not recorded (no .gcode.3mf saved)
 - filament: not recorded
+
+### From the SOLIDWORKS equations (read from the saved .SLDPRT, 2026-12-16)
+Read from the equations stored in `pencil_grip_test_v2.SLDPRT` (opened read-only as raw bytes, not in SOLIDWORKS). These are the values in the saved part, which are not necessarily what was exported: compare with the measured block below.
+- equation: bore = pencil_diameter - fit + hole_comp
+- pencil_diameter 7.5 mm, fit 0.05 mm, hole_comp 0.15 mm, so the bore variable is 7.6 mm
+- layer_height 0.16 mm, layer_count 20, so test_height is 3.2 mm. The notes' "30 layers" is not in the equations either.
+- wall_line_count 4; base_thickness = layer_height x 2 x wall_line_count = 1.28 mm
+- No sketch dimension is linked to "bore" in this part (there is no `"D1@Sketch1" = "bore"` equation, which test_v05 to test_v07 have). So changing the variables did not change the bore.
+- Compared with the mesh: the bore is 7.35 mm, not 7.6 mm. The height of 3.2 mm matches. The floor is 0.64 mm, not the 1.28 mm base_thickness.
+
+### Measured from the exported 3MF mesh (2026-12-16)
+Measured by slicing the mesh in the SOLIDWORKS export (`pencil_grip_test_v2.3MF`, unit millimetre, no transform), opened read-only. This is the geometry that was exported, not the equation values above. Diameters are of the circle the mesh facets sit on; the flats between facets are about 0.02 mm smaller. The mesh only gives the bore, so it cannot split it into pencil, clearance and hole_comp.
+- height: 3.20 mm (20 layers of 0.16 mm). This is the same as test_v01: the 30 layers in the notes did not reach the exported model. This fits the test_v03 note "still short - same as before".
+- bore: round, 7.35 mm. This is identical to test_v01, so the pencil change from 7.25 to 7.5 mm did not reach the exported model either.
+- outer: round, 10.71 mm
+- wall: 1.68 mm = 4.0 line widths
+- base: floor 0.64 mm thick, with test code "T2" cut right through it.
+- No sliced file was saved, so there is no G-code to compare.
 
 ## Result
 From the "v2 issues" section of the test_v03 notes:

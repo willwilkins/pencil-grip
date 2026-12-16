@@ -13,7 +13,8 @@ CAD and print files are stored with [Git LFS](https://git-lfs.com/). Install it 
 - design_v01 was too tight over its length: the pencil only went in a few cm, with force.
 - design_v02 (a tube with a stopper 40 mm in) strung so badly that the pencil couldn't go in. It will be trimmed and retested.
 - design_v03 (thinner walls, to cut print time) is planned but not modelled.
-- Open question: test_v05 came out 0.8-0.9 mm too large. See [backlog.md](backlog.md).
+- Measuring the exported models (16 Dec) showed that test_v01 to test_v04 all had the same 7.35 mm bore. Their bore wasn't linked to the equations, so the fit changes never reached the model. The bores actually tried so far are 7.35, 7.75 (test_v05), 7.55 (test_v06) and 7.50 mm (test_v07); the prototypes are 7.48 mm. All bores are round.
+- Open question: test_v05 (a 7.75 mm bore in the model and G-code) came out "0.8-0.9 mm too large". The cause isn't in the files; the printed ring needs measuring. See [backlog.md](backlog.md).
 
 ## Current best values
 
@@ -21,8 +22,9 @@ CAD and print files are stored with [Git LFS](https://git-lfs.com/). Install it 
 |---|---|---|
 | Pencil (across corners) | 7.5 mm | Re-measured at 7.46, 7.52 and 7.54 mm; calipers still to be used |
 | Bore equation | pencil + clearance + hole_comp | Settled |
-| Clearance | not settled | test_v05 with 0.1 mm came out too large; under investigation |
-| hole_comp | 0.15 mm | Used in test_v05; printed holes are about 0.1-0.2 mm undersize |
+| Bore (model) | not settled: between 7.35 and 7.75 mm | 7.35 was too tight and 7.75 too loose; the results for 7.55 (test_v06) and 7.50 (test_v07) are not recorded |
+| Clearance | not settled | Only test_v05 (0.1 mm) to v07 (0 mm) really used it |
+| hole_comp | 0.15 mm in test_v05, 0 in test_v06 and v07 | Printed holes are about 0.1-0.2 mm undersize |
 | Line width | 0.42 mm | Settled |
 | Walls | 4 (1.68 mm) | design_v03 plans thinner walls |
 | Fit to aim for | Light push, pencil can be removed | Settled |

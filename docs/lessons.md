@@ -8,10 +8,13 @@ What has been learnt so far, with where it came from.
 
 ## Fit
 - **The pencil must go in and come back out, so aim for a light push, not a press fit.** The grip still holds with some clearance because the pencil angles slightly and grips. (test_v02 result, 5 Nov 2026; planning chat)
+- **Tests v01 to v04 were all the same ring as far as the bore goes (7.35 mm), so "still too tight" each time tells you about 7.35 mm only.** The first real bore changes were test_v05 (7.75), test_v06 (7.55) and test_v07 (7.50). (3MF meshes, 16 Dec 2026)
 - **A short test ring can't show the friction that builds up over a long tube.** Prototype design_v01 only took the pencil a few cm, and only with force. (design_v01 result, planning chat)
 
 ## SOLIDWORKS
-- **Check that the bore dimension really updates when equation values change.** On 5 Nov 2026 it was found not to, so some test rings may not match their logged values. (Planning chat) Suggested check, added at repo set-up: force a rebuild (Ctrl+Q) and measure the bore in the model before exporting.
+- **A global variable only changes the model if a dimension is linked to it.** test_v01 to test_v04 calculated a `bore` variable, but the bore's sketch dimension was a typed number. So every change to pencil, fit or clearance did nothing, and all four rings exported with the same 7.35 mm bore. The link `"D1@Sketch1" = "bore"` first appears in test_v05. This explains the 5 Nov "bore not updating" problem; it wasn't a SOLIDWORKS bug or a missed save. (SLDPRT equations and 3MF meshes, checked 16 Dec 2026)
+- **After changing a variable, check the dimension it should drive before exporting.** The dimension should show the Σ (equation) symbol and the new value. The same problem may affect the test floors: base_thickness says 1.28 mm, but every exported floor is 0.64 mm. (16 Dec 2026)
+- **Exporting doesn't need a save.** A 3MF export takes the model as it is open in SOLIDWORKS; saving only changes what the .SLDPRT on disk says. (16 Dec 2026)
 
 ## Printing
 - **Stringing can stop the pencil fitting at all.** design_v02 had to be trimmed before it could be tested. Things to try: dry the filament, lower the nozzle temperature by 5-10 C, more retraction. (design_v02 result; cause still to be found, see backlog.md)

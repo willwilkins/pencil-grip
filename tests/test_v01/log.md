@@ -18,6 +18,24 @@ First test ring to check how a short Staedtler Noris pencil fits in a printed bo
 - print time: not recorded (no .gcode.3mf was saved; `pencil_grip_test_v1.1.3mf` is an unsliced Bambu Studio project)
 - filament: not recorded
 
+### From the SOLIDWORKS equations (read from the saved .SLDPRT, 2026-12-16)
+Read from the equations stored in `pencil_grip_test_v1.SLDPRT` (opened read-only as raw bytes, not in SOLIDWORKS). These are the values in the saved part, which are not necessarily what was exported: compare with the measured block below.
+- equation: bore = pencil_diameter - fit + hole_comp
+- pencil_diameter 7.25 mm, fit 0.05 mm, hole_comp 0.15 mm, so the bore variable is 7.35 mm
+- layer_height 0.16 mm, layer_count 20, test_height = layer_count x layer_height = 3.2 mm
+- wall_line_count 4; base_thickness = layer_height x wall_line_count = 0.64 mm
+- No sketch dimension is linked to "bore" in this part (there is no `"D1@Sketch1" = "bore"` equation, which test_v05 to test_v07 have). So changing the variables did not change the bore.
+- Compared with the mesh: bore 7.35 mm, height 3.2 mm and floor 0.64 mm all match. The bore matches only because the fixed dimension happened to equal the variable here.
+
+### Measured from the exported 3MF mesh (2026-12-16)
+Measured by slicing the mesh in the SOLIDWORKS export (`pencil_grip_test_v1.3MF`, unit millimetre, no transform), opened read-only. This is the geometry that was exported, not the equation values above. Diameters are of the circle the mesh facets sit on; the flats between facets are about 0.02 mm smaller. The mesh only gives the bore, so it cannot split it into pencil, clearance and hole_comp.
+- height: 3.20 mm (20 layers of 0.16 mm)
+- bore: round, 7.35 mm
+- outer: round, 10.71 mm
+- wall: 1.68 mm (1.673 mm at the thinnest facet) = 4.0 line widths of 0.42 mm
+- base: solid floor 0.64 mm thick. Test code "T1" is recessed 0.32 mm into the top of the floor (inside the ring), not cut through.
+- Bambu Studio copy (`pencil_grip_test_v1.1.3mf`): the same mesh (258 vertices, 506 triangles, largest difference 0.0000002 mm), only moved to the plate centre (X 90, Y 90). No scaling. There is no G-code to compare.
+
 ## Result
 From the "v1 issues" section of the test_v02 notes:
 - too tight - stripping paint off the pencil
