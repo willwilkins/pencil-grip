@@ -1,9 +1,0 @@
-v1 issues
-- too tight - stripping paint off the pencil
-- couldn't see the test code on inside of base
-- too short
-
-v2 modifications
-- pencil diameter increased to 7.5mm from 7.25mm
-- height increased from 20 layers to 30 layers
-- 

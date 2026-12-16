@@ -1,8 +1,0 @@
-v2 issues
-- too tight still
-- realised that you need to be able to put the pencil in and take it back out,and that you can get grip even if there's some tolerance as it will angle and grip
-- still short - same as before - check if height count was increased, then extrusion no. and double it again
-
-changes
-- convert fit to a tolerance (-0.05 -> +0.1)
-- increase height

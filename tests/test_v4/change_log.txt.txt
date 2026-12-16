@@ -1,5 +1,0 @@
-v2 issues
-- too tight still (press fit)
-
-changes
-- change fit to clearance (previously was 0.1 -> 1mm, bore = pencil_diameter + clearance + hole_comp)
