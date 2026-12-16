@@ -25,7 +25,7 @@ A 3D-printed grip that holds short Staedtler Noris pencils. Designed in SOLIDWOR
   `unzip -p <file>.gcode.3mf Metadata/slice_info.config`
 
 ## Backlog
-- When the user mentions an idea, feature, to-do or question, add it to `backlog.md` with the date added and a status (open / doing / done / dropped).
+- When the user mentions an idea, feature, to-do or question, add it to `backlog.md` with the date added, a status (open / doing / done / dropped) and a priority (top / high / medium / low / very low), with a note saying why it has that priority. Use the user's priority if they give one. Keep the table sorted by priority.
 
 ## Before every commit
 1. **Check for file types not covered by `.gitattributes`.** Binary files must be in LFS. If a new binary type appears (for example .f3d, .gcode, .pdf, .webp), tell the user before adding it. Text types (.md, .csv, .txt) are fine.
