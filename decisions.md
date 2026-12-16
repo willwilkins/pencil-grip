@@ -34,3 +34,7 @@ Newest at the bottom. Dates marked "approx." come from file modification dates.
 ## 2026-11-06 (approx.): Prototype design_v03 with thinner walls
 **Decision:** thin the walls in design_v03.
 **Reason:** design_v02 still took 1 h 10 min to print. Not modelled yet.
+
+## 2026-12-16: Publish CAD and print files with their embedded metadata
+**Decision:** leave the files unchanged in the public repo. This includes the Bambu account ID (DesignerUserId) in the Bambu Studio files, and the saved folder paths and Windows user name ("willi") inside the .SLDPRT files.
+**Reason:** the information is low-risk (no email, password or location). Stripping it would break the rule never to edit committed CAD and print files. The repo is already public, so removing it would also mean recreating the repo.
