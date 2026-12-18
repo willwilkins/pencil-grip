@@ -25,6 +25,9 @@ What has been learnt so far, with where it came from.
 - **Stringing can stop the pencil fitting at all.** design_v02 had to be trimmed before it could be tested. Once trimmed (18 Dec 2026), a pencil fitted; a little stringing was left. Things to try: dry the filament, lower the nozzle temperature by 5-10 C, more retraction. (design_v02 result; cause still to be found, see backlog.md)
 - **Long prints slow down testing.** design_v01 took 1.5 h and design_v02 1 h 10 min. (design_v01 and v02 results)
 
+- **Check the temperature view before printing a temperature tower.** The labels are only part of the shape; the changes must be in the G-code. Downloads from MakerWorld come without them, so add them by hand. (Temperature tower, 18 Dec 2026)
+- **Changing the filament profile on a downloaded project can go with losing the designer's other settings.** Compare the process settings as well before slicing. (All-in-one test, 18 Dec 2026)
+
 ## Records
 - **Videos are kept locally (git ignores them) and need backing up separately.** (Planning chat)
 - **Record each test's result in its own folder straight away.** The old notes recorded each version's problems in the next version's folder, and the results for test_v04, v06 and v07 were never written down. (Repo set-up, 16 Dec 2026)

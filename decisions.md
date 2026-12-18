@@ -43,3 +43,7 @@ Newest at the bottom. Dates marked "approx." come from file modification dates.
 **Decision:** don't develop design_v02's slotted, two-prong design further. Go with a plain cylindrical bore.
 **Reason:** after trimming the strings, a pencil fits in design_v02, but pushing it in splays the two prongs apart. The user judges that a bad design, probably caused by the bore being too small (it measured 7.12 to 7.36 mm against the pencil's 7.5 mm). The user prefers the simplicity and speed of a plain cylindrical design, which has already been shown to work.
 **Alternative noted:** a bore that is larger at the base and slightly smaller towards the top, so the prongs hold the pencil (in backlog.md).
+
+## 2026-12-18: Keep printer calibration in this project, in print_calibration/
+**Decision:** store the calibration test prints and their log in `print_calibration/`. Downloaded models stay local and out of git.
+**Reason:** the user wasn't sure they belong here, but feels they are relevant to print quality. The results decide the grip's bore and temperature. The repo is public and the models are other people's work, two of them under a Standard Digital File License.

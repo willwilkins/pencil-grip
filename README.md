@@ -18,11 +18,11 @@ CAD and print files are stored with [Git LFS](https://git-lfs.com/). Install it 
 - Open question: test_v05 (a 7.75 mm bore in the model and G-code) came out "0.8-0.9 mm too large". The cause isn't in the files; the printed ring needs measuring. See [backlog.md](backlog.md).
 
 ## Next steps (18 Dec 2026)
-Details and reasons are in [backlog.md](backlog.md).
+Details and reasons are in [backlog.md](backlog.md). Test prints and their results are in [print_calibration/log.md](print_calibration/log.md).
 
 1. **Ladder print:** finish modelling it in SOLIDWORKS (a row of round holes around 7.0-8.0 mm), print it with the grip's settings, and measure each hole with the calipers. This gives the printed-vs-designed difference and the bore to use.
 2. **All-in-one test print (baseline):** re-select the "Generic PLA @BBL A1M" filament profile and re-slice, keeping the designer's other settings. Print at 220 C and record the results, especially stringing and tolerance.
-3. **If it strings:** print a temperature tower (for example 230 down to 190 C) and pick the lowest temperature that still prints well. Change one thing at a time.
+3. **If it strings:** print a temperature tower (for example 230 down to 190 C) and pick the lowest temperature that still prints well. Change one thing at a time. The corrected tower slice is ready (the first one was 230 C throughout).
 4. **Then:** make an Elegoo translucent PLA filament profile (based on Generic PLA, 190-230 C) and give it that temperature. If stringing is still there, dry the spool next.
 5. **design_v03:** a plain cylindrical bore, sized from the ladder results.
 
@@ -61,6 +61,7 @@ logs/sessions/     summaries of planning chats
 templates/log.md   template for each version's log
 tests/test_vNN/    short test rings
 designs/vNN/       full prototypes
+print_calibration/ printer test prints: what was done, why, and results
 ```
 
 Each version folder holds:

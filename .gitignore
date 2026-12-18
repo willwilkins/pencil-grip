@@ -22,6 +22,10 @@ videos/
 *.mov
 *.MOV
 
+# Other people's calibration models (public repo: kept locally, listed in print_calibration/log.md)
+/print_calibration/*.3mf
+/print_calibration/*.3MF
+
 # Windows
 Thumbs.db
 desktop.ini
