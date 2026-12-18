@@ -85,5 +85,5 @@ Heights all match layer_count x 0.16 mm (20 layers for test_v01 and test_v02, 60
 ## Printer and slicer
 - Printer: Bambu Lab A1 mini, 0.4 mm nozzle
 - Slicer: Bambu Studio
-- Filament: PLA (Bambu Studio reports "Generic PLA", colour #00AE42, in every sliced file so far)
+- Filament: Elegoo translucent PLA (the user, 2026-12-18). It is sliced with Bambu Studio's "Generic PLA @BBL A1M" profile (colour #00AE42 in every sliced file so far), because Bambu Studio has no profile for it set up. The box gives a printing temperature of 190-230 C; the grips were printed at 220 C.
 - CAD: SOLIDWORKS for Makers

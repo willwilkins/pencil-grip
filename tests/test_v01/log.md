@@ -25,7 +25,8 @@ Read from the equations stored in `pencil_grip_test_v1.SLDPRT` (opened read-only
 - layer_height 0.16 mm, layer_count 20, test_height = layer_count x layer_height = 3.2 mm
 - wall_line_count 4; base_thickness = layer_height x wall_line_count = 0.64 mm
 - No sketch dimension is linked to "bore" in this part (there is no `"D1@Sketch1" = "bore"` equation, which test_v05 to test_v07 have). So changing the variables did not change the bore.
-- Compared with the mesh: bore 7.35 mm, height 3.2 mm and floor 0.64 mm all match. The bore matches only because the fixed dimension happened to equal the variable here.
+- Compared with the mesh: bore 7.35 mm, height 3.2 mm and floor 0.64 mm all match. The bore matches because the fixed dimension was set to this part's bore variable when it was entered (see the next line).
+- Why the bore isn't linked: the bore dimension was entered as `bore`, without the leading `=`. SOLIDWORKS stored the variable's value at that moment (7.35 mm) as a plain number and created no link equation. That fixed 7.35 mm was carried forward into test_v02, test_v03 and test_v04, so none of their variable changes reached the bore. (The user, 2026-12-18.)
 
 ### Measured from the exported 3MF mesh (2026-12-16)
 Measured by slicing the mesh in the SOLIDWORKS export (`pencil_grip_test_v1.3MF`, unit millimetre, no transform), opened read-only. This is the geometry that was exported, not the equation values above. Diameters are of the circle the mesh facets sit on; the flats between facets are about 0.02 mm smaller. The mesh only gives the bore, so it cannot split it into pencil, clearance and hole_comp.

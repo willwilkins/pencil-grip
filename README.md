@@ -17,6 +17,15 @@ CAD and print files are stored with [Git LFS](https://git-lfs.com/). Install it 
 - Measuring the exported models (16 Dec) showed that test_v01 to test_v04 all had the same 7.35 mm bore. Their bore wasn't linked to the equations, so the fit changes never reached the model. The bores actually tried so far are 7.35, 7.75 (test_v05), 7.55 (test_v06) and 7.50 mm (test_v07); the prototypes are 7.48 mm. All bores are round.
 - Open question: test_v05 (a 7.75 mm bore in the model and G-code) came out "0.8-0.9 mm too large". The cause isn't in the files; the printed ring needs measuring. See [backlog.md](backlog.md).
 
+## Next steps (18 Dec 2026)
+Details and reasons are in [backlog.md](backlog.md).
+
+1. **Ladder print:** finish modelling it in SOLIDWORKS (a row of round holes around 7.0-8.0 mm), print it with the grip's settings, and measure each hole with the calipers. This gives the printed-vs-designed difference and the bore to use.
+2. **All-in-one test print (baseline):** re-select the "Generic PLA @BBL A1M" filament profile and re-slice, keeping the designer's other settings. Print at 220 C and record the results, especially stringing and tolerance.
+3. **If it strings:** print a temperature tower (for example 230 down to 190 C) and pick the lowest temperature that still prints well. Change one thing at a time.
+4. **Then:** make an Elegoo translucent PLA filament profile (based on Generic PLA, 190-230 C) and give it that temperature. If stringing is still there, dry the spool next.
+5. **design_v03:** a plain cylindrical bore, sized from the ladder results.
+
 ## Current best values
 
 | Value | Current best | Confidence |
