@@ -1,7 +1,7 @@
 # design_v02 (prototype v02)
-Status: tested (retest after trimming the strings is planned)
+Status: tested (retested after trimming on 2026-12-18; not taken forward)
 Based on: design_v01
-Dates (designed, printed, tested): designed 2026-11-05 (approx., SLDPRT modified 23:41); sliced 2026-11-05 23:57 (approx.); printed not recorded; tested not recorded
+Dates (designed, printed, tested): designed 2026-11-05 (approx., SLDPRT modified 23:41); sliced 2026-11-05 23:57 (approx.); printed not recorded; tested not recorded (first try, before trimming); photographed with its stringing 2026-12-17; strings trimmed, photographed and retested 2026-12-18
 
 ## Goal and changes
 Fix the tightness and long print time of design_v01.
@@ -44,16 +44,25 @@ From the "v2 issues" section of the design_v03 notes:
 - still too long (1 hr 10)
 - remeasured pencil diameter - 7.5mm ->7.52mm 7.54mm, 7.46mm
 
-From the planning chat: the stringing was so bad that the pencil could not fit, so the fit itself has not been tested yet.
+From the planning chat: the stringing was so bad that the pencil could not fit, so the fit itself had not been tested. (Superseded by the retest below.)
+
+### Retest after trimming the strings (2026-12-18)
+- Photographed as printed, with its stringing, on 2026-12-17.
+- Strings trimmed on 2026-12-18. A little stringing is left, but it is a lot better.
+- A pencil now fits inside. Photographed with the pencil in it.
+- **Pushing the pencil in splays the two prongs apart.** The user judges this a bad design and does not want to take it forward.
+- The user thinks this is because the bore is too small.
+- Bore measured with vernier calipers (Spurtar TVC0104M6, 0.02 mm graduations), three readings: 7.12, 7.24 and 7.36 mm. Mean 7.24 mm, ± 0.12 mm (half the range; the spread is much larger than the calipers' 0.02 mm). Where in the bore and in which direction the readings were taken: not recorded.
+- There is a lot of stringing visible inside the bore. The user attributes the spread of the readings to it, so the readings are affected by the stringing.
+- Compared with the model's 7.48 mm bore, the mean reading is 0.24 mm smaller. All three readings are smaller than the 7.5 mm across-corners size of the pencil, which fits with the user's view that the bore is too small.
 
 ## Next step
-1. Photograph it as printed.
-2. Trim the strings and photograph it again.
-3. Test the fit.
-If it fits, design_v03 only needs to fix the stringing (dry the filament, lower the nozzle temperature by 5-10 C, more retraction).
+Photographing, trimming and retesting were done on 2026-12-17 and 2026-12-18 (see Result).
+
+Not taken forward (2026-12-18, see decisions.md). A possible fix for the splaying prongs, noted in backlog.md: make the bore larger at the base and slightly smaller towards the top, so the prongs hold the pencil. The user prefers the simplicity and speed of a plain cylindrical design instead, as that has already been shown to work.
 
 ## Photos and videos (videos: local file name, or link once uploaded)
-Photos: none yet (`photos/`).
+Photos: taken 2026-12-17 (as printed, with stringing) and 2026-12-18 (after trimming, with a pencil inside). A photo of the stringing inside the bore is planned. None added to `photos/` yet; file names not recorded.
 Videos: not recorded.
 
 ## Original notes

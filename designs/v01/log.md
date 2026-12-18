@@ -41,6 +41,12 @@ From the "v1 issues" section of the design_v02 notes:
 
 From the planning chat: the pencil goes in only a few cm, and only with force. A short test ring did not show this, because the friction builds up over the length of the tube.
 
+### Bore measured with calipers (2026-12-18)
+- Vernier calipers (Spurtar TVC0104M6), 0.02 mm graduations, no zero error assumed. Three readings: 7.08, 7.10 and 7.06 mm.
+- Bore 7.08 mm ± 0.02 mm. The ± 0.02 mm is the calipers' resolution, which here equals half the range of the readings.
+- Where in the bore the readings were taken: not recorded.
+- Compared with the model's 7.48 mm bore, the printed bore is 0.40 mm smaller. It is also smaller than the 7.5 mm across-corners size of the pencil, which fits with the pencil only going in a few cm, with force.
+
 ## Next step
 Carried out in design_v02: make it a plain tube with a stopper 40 mm in.
 

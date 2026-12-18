@@ -2,23 +2,37 @@
 
 ## Pencil: Staedtler Noris (short, hexagonal)
 
+Pencils measured on 2026-12-18: EAN 40 07817 104620, Art. Nr. 120-2 (printed on both).
+
 | Date | What | Method | Value |
 |---|---|---|---|
 | 2026-11-05 (approx.) | Across corners | Ruler, by eye | 7.25 mm (estimate) |
 | 2026-11-05 (approx.) | Across flats | Ruler, by eye | about 6.5 mm |
 | 2026-11-06 | Across corners, three readings | not recorded | 7.46, 7.52, 7.54 mm |
+| 2026-12-18 | Pencil 1, across flats | Spurtar TVC0104M6 calipers | 6.90 mm |
+| 2026-12-18 | Pencil 1, across corners, three readings | Spurtar TVC0104M6 calipers | 7.44, 7.46, 7.44 mm: 7.45 mm ± 0.02 mm |
+| 2026-12-18 | Pencil 2, across flats | Spurtar TVC0104M6 calipers | 6.92 mm (first reported as 7.92 mm; the user corrected it on 2026-12-18) |
+| 2026-12-18 | Pencil 2, across corners, three readings | Spurtar TVC0104M6 calipers | 7.46, 7.46, 7.48 mm: 7.47 mm ± 0.02 mm |
 
-**Value in use: 7.5 mm across corners.**
+**Value in use: 7.5 mm across corners.** The 2026-12-18 readings across corners are 7.44 to 7.48 mm (mean 7.46 mm over both pencils), so 7.5 mm is about 0.04 mm above the measured pencils. The value in use has not been changed.
 
-Still to do: measure with digital or dial calipers (0.02 mm resolution is fine). Record each reading and where on the pencil it was taken.
+The corners are rounded. For a hexagon with sharp corners, 6.90 mm across flats would give about 7.97 mm across corners (6.90 / cos 30°), but pencil 1 measures 7.45 mm. A round bore only touches the pencil at these rounded corners.
+
+Across flats: 6.90 mm (pencil 1) and 6.92 mm (pencil 2).
+
+Still to do: record where on the pencil each reading was taken.
 
 ## Printed bores
 
 | Version | Designed bore | Measured | Method | Notes |
 |---|---|---|---|---|
+| design_v01 | 7.48 mm (model and mesh) | 7.08, 7.10, 7.06 mm: 7.08 mm ± 0.02 mm | Vernier calipers (Spurtar TVC0104M6), 0.02 mm graduations, no zero error assumed (2026-12-18) | 0.40 mm smaller than the model. Where in the bore: not recorded. |
+| design_v02 | 7.48 mm (model and mesh) | 7.12, 7.24, 7.36 mm: 7.24 mm ± 0.12 mm (half the range) | Vernier calipers (Spurtar TVC0104M6), 0.02 mm graduations (2026-12-18) | Mean 0.24 mm smaller than the model. The spread is much larger than the calipers' resolution; the user attributes it to the stringing visible inside the bore. Which part of the bore (lower bore or slotted top) and which direction: not recorded. |
 | test_v05 | 7.75 mm (7.5 + 0.1 + 0.15) | about 0.8-0.9 mm too large | not recorded | Open question. The exported mesh and the saved G-code both have a 7.75 mm bore (see "Model geometry from 3MF exports" below), so the oversize is not in the files. See backlog.md. |
 
-No other bores have been measured yet. Still to do: measure the printed bores with calipers.
+No other bores have been measured yet. Still to do: measure the printed test ring bores (especially test_v05) and the pencil with calipers.
+
+Uncertainty: with vernier calipers, each reading is uncertain by the smallest graduation, ± 0.02 mm, when the zero is checked and there is no zero error. Where the readings spread by more than that, use half their range instead.
 
 ## Model geometry from 3MF exports
 
@@ -66,7 +80,7 @@ Heights all match layer_count x 0.16 mm (20 layers for test_v01 and test_v02, 60
 | line_width | 0.42 mm | 0.4 mm nozzle |
 | walls | 4 | wall = 4 x 0.42 = 1.68 mm |
 | clearance | not settled | bore = pencil + clearance + hole_comp |
-| hole_comp | 0.15 mm (used in test_v05) | printed holes are about 0.1-0.2 mm undersize |
+| hole_comp | 0.15 mm (used in test_v05) | printed holes are about 0.1-0.2 mm undersize (planning chat). The prototypes measured 0.24 mm (design_v02, mean) and 0.40 mm (design_v01) under their 7.48 mm model bore (calipers, 2026-12-18). |
 
 ## Printer and slicer
 - Printer: Bambu Lab A1 mini, 0.4 mm nozzle

@@ -5,10 +5,13 @@ What has been learnt so far, with where it came from.
 ## Design for printing
 - **Wall thickness must be a multiple of the line width (about 0.42 mm), not of the layer height.** With a 0.4 mm nozzle, 4 walls = 4 x 0.42 = 1.68 mm. (Planning chat, Nov 2026)
 - **Printed holes come out about 0.1-0.2 mm undersize.** This is a fixed amount, not a percentage, so it is added to the bore as `hole_comp` rather than scaled. (Planning chat, Nov 2026)
+  - The prototypes came out further under than this: design_v01 measured 7.08 mm and design_v02 7.24 mm (mean), against a 7.48 mm model bore. That is 0.40 mm and 0.24 mm undersize. (Calipers, 18 Dec 2026)
 
 ## Fit
+- **The pencil's corners are rounded, so across corners is much less than a sharp hexagon would give.** Pencil 1 measured 6.90 mm across flats and 7.45 mm across corners; sharp corners would give about 7.97 mm. A round bore only touches these rounded corners. (Pencil measurements, 18 Dec 2026)
 - **The pencil must go in and come back out, so aim for a light push, not a press fit.** The grip still holds with some clearance because the pencil angles slightly and grips. (test_v02 result, 5 Nov 2026; planning chat)
 - **Tests v01 to v04 were all the same ring as far as the bore goes (7.35 mm), so "still too tight" each time tells you about 7.35 mm only.** The first real bore changes were test_v05 (7.75), test_v06 (7.55) and test_v07 (7.50). (3MF meshes, 16 Dec 2026)
+- **A tube split into two prongs splays open if the bore is smaller than the pencil.** design_v02's slotted top opened up when the pencil was pushed in; its bore measured about 7.24 mm against the pencil's 7.5 mm. (design_v02 retest, 18 Dec 2026)
 - **A short test ring can't show the friction that builds up over a long tube.** Prototype design_v01 only took the pencil a few cm, and only with force. (design_v01 result, planning chat)
 
 ## SOLIDWORKS
@@ -17,7 +20,7 @@ What has been learnt so far, with where it came from.
 - **Exporting doesn't need a save.** A 3MF export takes the model as it is open in SOLIDWORKS; saving only changes what the .SLDPRT on disk says. (16 Dec 2026)
 
 ## Printing
-- **Stringing can stop the pencil fitting at all.** design_v02 had to be trimmed before it could be tested. Things to try: dry the filament, lower the nozzle temperature by 5-10 C, more retraction. (design_v02 result; cause still to be found, see backlog.md)
+- **Stringing can stop the pencil fitting at all.** design_v02 had to be trimmed before it could be tested. Once trimmed (18 Dec 2026), a pencil fitted; a little stringing was left. Things to try: dry the filament, lower the nozzle temperature by 5-10 C, more retraction. (design_v02 result; cause still to be found, see backlog.md)
 - **Long prints slow down testing.** design_v01 took 1.5 h and design_v02 1 h 10 min. (design_v01 and v02 results)
 
 ## Records
