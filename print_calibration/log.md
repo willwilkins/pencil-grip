@@ -24,9 +24,10 @@ The all-in-one test supports both: it is a general check of the printer and a st
 |---|---|---|---|
 | 1. All-in-one test | Baseline at 220 C: stringing, tolerance, overhangs, bridging | Sliced; not recorded whether it was printed | not recorded |
 | 2a. Temperature tower, first slice | Best temperature | Used by the user for the tower test | Not valid for choosing a temperature: 230 C throughout |
-| 2b. Temperature tower, corrected | Best temperature | Sliced and checked; not recorded whether it was printed | not recorded |
+| 2b. Temperature tower, corrected | Best temperature | Printed (reported 2026-12-18) | Stringing falls steadily with temperature: significant at 210-230 C, very minor at 190 C. Layer strength not checked yet |
 | 3. Tolerance test | General fit on this printer | Downloaded, not sliced | not recorded |
 | 4. Ladder print | Bore size for the grip | Being modelled in SOLIDWORKS | not recorded |
+| 5. Flow rate calibration | Right amount of plastic for this filament | Calibration 1 done; calibration 2 failed (filament jam) | Tile 0 chosen in calibration 1; not confirmed |
 
 ## 1. All-in-one test (baseline)
 **What:** "All In One Calibration Test" by Little Mac Designs (MakerWorld). 0.20 mm layers, 2 walls, 15 % infill, 220 C.
@@ -92,21 +93,23 @@ The screenshot shows the corrected slice. Its legend (230, 226, 221...) is an ev
 
 ![Temperature view of the corrected tower](image-1797629965869.png)
 
-**Result:** not recorded. To fill in for each block: stringing, surface, overhangs, and whether the layers hold together.
+**Result (user, 2026-12-18):** printed. The cooler the block, the less it strung, and 190 C was the best. At 220 C, the temperature used for the grips, stringing was significant, so temperature is a real part of the cause. Still to fill in: surface, overhangs, and whether the layers hold together.
+
+**Before choosing 190 C:** it is the bottom of the filament's range, so check for weak layers (try to snap the block), gaps or thin lines, and a rough surface.
 
 | Temperature | Stringing | Other notes |
 |---|---|---|
-| 230 C | | |
-| 225 C | | |
-| 220 C (grips so far) | | |
-| 215 C | | |
-| 210 C | | |
-| 205 C | | |
-| 200 C | | |
-| 195 C | | |
-| 190 C | | |
+| 230 C | significant | |
+| 225 C | significant | |
+| 220 C (grips so far) | significant | |
+| 215 C | significant | |
+| 210 C | significant | |
+| 205 C | noticeable | |
+| 200 C | noticeable | |
+| 195 C | definitely visible, but not too bad | |
+| 190 C | very minor, very difficult to see | seemed to perform well |
 
-**Best temperature:** not recorded.
+**Best temperature:** not settled. 190 C is best for stringing, with 195 C next. The choice depends on the snap test.
 
 ## 3. Tolerance test
 "Test de tolerancias" by UbePrint3D (MakerWorld), `Test_de_tolerancia.3mf`. Downloaded but not sliced. Whether it will be used: not recorded.
@@ -117,6 +120,24 @@ The screenshot shows the corrected slice. Its legend (230, 226, 221...) is an ev
 **Why:** printed with the grip's own settings, it gives both the printed-minus-designed difference and the hole that takes the pencil with a light push.
 
 **Result:** not recorded. Correct the hole size in one place only: `hole_comp` in SOLIDWORKS or X-Y hole compensation in Bambu Studio, not both.
+
+## 5. Flow rate calibration
+**What:** Bambu Studio's manual flow rate calibration (2026-12-18). Calibration 1 uses 5 % steps; calibration 2 uses 1 % steps.
+
+**Conditions:** the temperature hadn't been changed to 190 C when it was started. The user had dried the filament at 50 C the night before. The printer repeatedly reported the filament as stuck.
+
+**Calibration 1:** tiles 0 and -5 were the smoothest and very hard to tell apart, with no gaps on either. The user first chose the midpoint (about 0.956), then judged 0 marginally smoother and selected 0. That keeps the profile's own flow ratio (0.98 if it was Generic PLA's).
+
+**Calibration 2:** failed. The user noticed that nothing was coming out of the extruder.
+
+**To do:** repeat calibration 2 at 190 C once the jam is cleared. Calibration 1 may also have been affected by the sticking filament.
+
+## 6. Filament jam (open: deal with this first)
+**What happened:** after the "filament stuck" messages, nothing came out during calibration 2. When the user tried to unload, neither the filament nor the PTFE tube would pull out.
+
+**Cause:** not known. The user thinks the spool is wound tightly and is struggling to unwind, not that the turns were bonded together by drying. A blocked nozzle or a problem at the extruder gears hasn't been ruled out.
+
+**Status:** left as it is. No more prints until it is cleared.
 
 ## Files
 The downloaded models and the slices made from them are kept locally and ignored by git, because this repo is public and they are other people's work:

@@ -47,3 +47,7 @@ Newest at the bottom. Dates marked "approx." come from file modification dates.
 ## 2026-12-18: Keep printer calibration in this project, in print_calibration/
 **Decision:** store the calibration test prints and their log in `print_calibration/`. Downloaded models stay local and out of git.
 **Reason:** the user wasn't sure they belong here, but feels they are relevant to print quality. The results decide the grip's bore and temperature. The repo is public and the models are other people's work, two of them under a Standard Digital File License.
+
+## 2026-12-18: Keep the current flow ratio (tile 0) for the Elegoo PLA for now
+**Decision:** choose tile 0 in flow rate calibration 1, which keeps the profile's own flow ratio. This replaces the midpoint of about 0.956 considered first.
+**Reason:** tiles 0 and -5 were very hard to tell apart and neither had gaps, but the user judged 0 marginally smoother. It is provisional: calibration 2 failed because of a filament jam. Details are in print_calibration/log.md.

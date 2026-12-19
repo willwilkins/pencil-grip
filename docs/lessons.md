@@ -25,7 +25,10 @@ What has been learnt so far, with where it came from.
 - **Stringing can stop the pencil fitting at all.** design_v02 had to be trimmed before it could be tested. Once trimmed (18 Dec 2026), a pencil fitted; a little stringing was left. Things to try: dry the filament, lower the nozzle temperature by 5-10 C, more retraction. (design_v02 result; cause still to be found, see backlog.md)
 - **Long prints slow down testing.** design_v01 took 1.5 h and design_v02 1 h 10 min. (design_v01 and v02 results)
 
-- **Check the temperature view before printing a temperature tower.** The labels are only part of the shape; the changes must be in the G-code. Downloads from MakerWorld come without them, so add them by hand. (Temperature tower, 18 Dec 2026)
+- **Printing cooler reduces stringing.** On the temperature tower, stringing was significant at 210-230 C, noticeable at 200-205 C and very minor at 190 C. The prototypes were printed at 220 C, which probably explains much of their stringing. (Temperature tower, 18 Dec 2026)
+- **Printing too cool has its own risks:** weaker bonding between layers, less even flow (gaps or thin lines), rough walls, corners lifting off the plate, and a duller or cloudier finish. (General advice, not yet seen in our prints, 18 Dec 2026)
+- **The Elegoo translucent PLA seems to print best nearer 190 C than 230 C.** 190 C is best for stringing, but isn't confirmed as best overall until the layers have been checked on a real print. (Temperature tower, 18 Dec 2026)
+- **Temperature towers from MakerWorld need their temperature changes added by hand.** MakerWorld doesn't allow custom G-code in uploads, and the labels are only part of the shape. In Bambu Studio: slice, open Preview, drag the layer slider to the layer, right-click the **+**, choose Add Custom G-code and enter, for example, `M104 S225`. Slice again and check the temperature view before printing. (Temperature tower, 18 Dec 2026)
 - **Changing the filament profile on a downloaded project can go with losing the designer's other settings.** Compare the process settings as well before slicing. (All-in-one test, 18 Dec 2026)
 
 ## Records
